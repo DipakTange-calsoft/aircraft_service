@@ -1,0 +1,20 @@
+services:
+  aircraft-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aircraft-service-api
+    ports:
+      - "8080:8080"
+
+  aircraft-web:
+    build:
+      context: ./AircraftService_FE
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api
+    image: aircraft-service-web
+    ports:
+      - "5173:80"
+    depends_on:
+      - aircraft-api

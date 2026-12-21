@@ -1,0 +1,5 @@
+.git
+.gitignore
+AircraftService_FE/node_modules
+AircraftService_FE/dist
+*.exe
