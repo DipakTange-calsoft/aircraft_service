@@ -16,5 +16,7 @@ services:
     image: aircraft-service-web
     ports:
       - "5173:80"
+    environment:
+      AIRCRAFT_API_URL: http://aircraft-api:8080
     depends_on:
       - aircraft-api
